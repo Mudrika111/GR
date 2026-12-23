@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold rate analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <span class="tab">Gold</span>
+    <nav class="scroll" id="nav">
+      <a href="#today">Today</a><a href="#chart-sec">Chart</a><a href="#years">Past years</a>
+      <a href="#annual">Yearly returns</a><a href="#season">Seasonality</a><a href="#trend">Trend signals</a>
+      <a href="#tools">Compare dates</a><a href="#log">Daily log</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="today">
+  <div class="wrap">
+    <div class="controls" id="controls">
+      <label>Currency <select id="cur"></select></label>
+      <label>Unit <select id="unit">
+        <option value="10g">per 10 grams</option><option value="g">per gram</option>
+        <option value="oz">per troy ounce</option><option value="tola">per tola (11.66 g)</option>
+        <option value="sov">per sovereign (8 g)</option><option value="kg">per kilogram</option>
+      </select></label>
+      <label>Purity <select id="purity">
+        <option value="1">24K (99.9%)</option><option value="0.9167">22K (91.6%)</option>
+        <option value="0.75">18K (75%)</option><option value="0.585">14K (58.5%)</option>
+      </select></label>
+      <label>Local taxes / premium % <input id="prem" type="number" step="0.1" min="-20" max="50" value="0" inputmode="decimal"></label>
+      <button type="button" id="indiaPreset" class="ghost">India estimate (+9.2%)</button>
+    </div>
+
+    <h1 id="headline">Loading today's gold rate…</h1>
+    <div class="heroGrid">
+      <div class="big">
+        <div class="lbl" id="bigLbl">Today</div>
+        <div class="price" id="bigPrice">—</div>
+        <div class="chg" id="bigChg"></div>
+        <div class="meta" id="bigMeta"></div>
+        <div class="lbl spark">Last 30 days</div>
+        <div class="chartBox mini"><canvas id="sparkChart"></canvas></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+  </div>
+</section>
+
+<section id="chart-sec" class="wrap sec">
+  <div class="secHead">
+    <h2 id="chartTitle">Price history</h2>
+    <div class="seg" id="ranges"></div>
+  </div>
+  <div class="toggles">
+    <label><input type="checkbox" id="ma50" checked> 50-day average</label>
+    <label><input type="checkbox" id="ma200" checked> 200-day average</label>
+    <label><input type="checkbox" id="logScale"> Log scale</label>
+  </div>
+  <div class="chartBox tall"><canvas id="mainChart"></canvas></div>
+  <p class="note" id="chartNote"></p>
+</section>
+
+<section id="years" class="wrap sec">
+  <h2 id="yearsTitle">Today against the same date in past years</h2>
+  <div id="yearsBars" class="bars"></div>
+</section>
+
+<section id="annual" class="wrap sec">
+  <h2 id="annualTitle">Return in each calendar year</h2>
+  <div class="chartBox"><canvas id="annualChart"></canvas></div>
+</section>
+
+<section id="season" class="wrap sec">
+  <h2 id="seasonTitle">Which months gold tends to rise</h2>
+  <div class="chartBox short"><canvas id="seasonChart"></canvas></div>
+  <h3>Monthly returns by year</h3>
+  <div class="scroll"><table class="heat" id="heat"></table></div>
+</section>
+
+<section id="trend" class="wrap sec">
+  <h2 id="trendTitle">Trend signals</h2>
+  <div class="signals" id="signals"></div>
+  <div class="grid2">
+    <div><h3>Drawdown from previous high</h3><div class="chartBox short"><canvas id="ddChart"></canvas></div></div>
+    <div><h3>30-day volatility (annualised)</h3><div class="chartBox short"><canvas id="volChart"></canvas></div></div>
+  </div>
+</section>
+
+<section id="tools" class="wrap sec">
+  <h2>Compare any two dates</h2>
+  <form id="cmpForm" class="controls">
+    <label>From <input type="date" id="d1"></label>
+    <label>To <input type="date" id="d2"></label>
+    <label>Amount invested <input type="number" id="amt" min="0" step="any" value="100000" inputmode="decimal"></label>
+  </form>
+  <div id="cmpOut" class="cmpOut"></div>
+</section>
+
+<section id="log" class="wrap sec">
+  <h2>Your daily log</h2>
+  <p class="note">Recorded by the local server every 30 minutes while it runs: opening, high, low and last spot price of each day, in your chosen currency and unit.</p>
+  <div class="scroll"><table class="tbl" id="logTbl"></table></div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>Live spot: gold-api.com. Daily history: COMEX gold futures closes via Yahoo Finance (2000 onwards). Earlier history: World Bank monthly and MeasuringWorth annual prices via freegoldapi.com. Exchange rates: Yahoo Finance (history) and open.er-api.com (today). Prices are international spot converted to your settings; jewellers' rates add making charges and local margins. Not financial advice.</p>
+</footer>
+
+<div id="tip" class="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

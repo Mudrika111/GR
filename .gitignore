@@ -1,0 +1,3 @@
+# price caches and your personal daily log, created when the server runs
+data/
+__pycache__/
